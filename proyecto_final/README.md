@@ -1,54 +1,140 @@
-# ChatBot Vocacional — Orientación vocacional UADY
+## INTEGRANTES
+-Xail del Carmen Carballo Rosas
+-Javier Armando Vazquez Pech
+-Derek Pravia Luna
 
-Aplicación RAG con FastAPI, ChromaDB, Google AI y una interfaz de chat en
-Streamlit. La interfaz se comunica únicamente con la API; los embeddings,
-la recuperación y la generación se realizan en el backend.
+# Chatbot RAG UADY
 
-## Requisitos
+Un chatbot académico basado en RAG (Retrieval Augmented Generation)
+para consultar información sobre las carreras de la UADY.
 
-- Python 3.10 o posterior.
-- Una clave de Google AI Studio.
+Utiliza:
 
-Crea un archivo `.env` en la raíz y configura `GOOGLE_API_KEY`. Puedes usar
-`.env.example` como plantilla. No subas la clave al repositorio.
+- FastAPI
+- ChromaDB
+- Gemini Embeddings
+- Google Gemini
+- Streamlit
 
-La primera vez, crea el entorno virtual e instala las dependencias desde
-PowerShell, en la raíz del proyecto:
+---
 
-```powershell
+## Instalación
+
+Crear entorno virtual:
+
+Windows
+
 python -m venv venv
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-```
+venv\Scripts\activate
 
-## Iniciar la aplicación
+Instalar dependencias:
 
-Ejecuta `iniciar.bat` desde el Explorador o desde la terminal. El archivo
-activa el entorno virtual, abre FastAPI y espera a que la API responda antes
-de abrir Streamlit en otra ventana. No es necesario activar el entorno
-manualmente cada vez.
+pip install -r requirements.txt
 
-```powershell
-.\iniciar.bat
-```
+---
 
-La interfaz queda en `http://localhost:8501` y la documentación de la API en
-`http://localhost:8000/docs`. Si la API usa otra dirección, cámbiala en el
-panel lateral o define `CHATBOT_API_URL`.
+## Configuración
 
-La interfaz usa el tema claro de Streamlit, independientemente del tema de
-Chrome o del sistema operativo. Los colores se pueden ajustar en
-`.streamlit/config.toml`; reinicia Streamlit después de cambiarlos.
+Crear un archivo:
 
-## Usar el chat
+.env
 
-1. Comprueba en el panel lateral que la API está conectada.
-2. Sube archivos `.md` o `.txt` UTF-8 y pulsa **Indexar archivos seleccionados**,
-   o pulsa **Indexar documentos de data/** para usar el corpus del proyecto.
-3. Escribe una pregunta. ChatBot Vocacional conserva el historial durante la sesión,
-   muestra la respuesta y permite desplegar los fragmentos citados y su
-   distancia de Chroma (una distancia menor indica mayor cercanía).
+Agregar:
 
-ChromaDB persiste el índice en `chroma/`. La ingesta omite documentos sin
-cambios y reemplaza los fragmentos de una fuente cuando su contenido cambia.
-La carga desde Streamlit admite Markdown y texto; el procesamiento de PDF no
-está implementado todavía.
+GOOGLE_API_KEY=TU_API_KEY
+
+Obtener una API Key en:
+
+https://aistudio.google.com/apikey
+
+---
+
+## Documentos
+
+Los documentos que serán procesados deben colocarse en:
+
+data/
+
+
+## Inicio rápido
+
+Para iniciar todo el proyecto:
+
+iniciar.bat
+
+El archivo abrirá automáticamente:
+
+- FastAPI
+- Streamlit
+
+---
+
+
+## Acceso a la aplicación
+
+Swagger:
+
+http://localhost:8000/docs
+
+Chat:
+
+http://localhost:8501
+
+---
+
+## Ejemplos de preguntas
+
+¿Cuánto dura Ingeniería en Computación?
+
+¿Qué carreras ofrece la UADY?
+
+¿Cuál es el campo laboral de Medicina?
+
+¿Qué diferencia hay entre Ingeniería en Computación y Ciencias de la Computación?
+
+¿Qué carrera dura más?
+
+---
+
+## Características
+
+- Recuperación semántica mediante embeddings.
+- Base vectorial con ChromaDB.
+- Respuestas generadas con Gemini.
+- Memoria temporal durante la sesión de chat.
+- Abstención cuando no existe información suficiente.
+- Interfaz conversacional con Streamlit.
+
+---
+
+## Arquitectura
+
+Usuario
+↓
+Streamlit
+↓
+FastAPI
+↓
+Gemini Embeddings
+↓
+ChromaDB
+↓
+Gemini
+↓
+Respuesta
+
+---
+
+## Finalizar la aplicación
+
+Cerrar las ventanas abiertas por:
+
+iniciar.bat
+
+o presionar:
+
+Ctrl + C
+
+## VIDEO
+
+https://youtu.be/fTgp4RmIu6Y
